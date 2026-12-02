@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archivo 1D // Detective de Eras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/png" href="assets/img/1direction.png" />
+</head>
+<body data-era="era1">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="stamp">CONFIDENCIAL // 1D</span>
+      <h1>Detective de Eras</h1>
+    </div>
+
+    <div class="hud">
+      <div class="clock-widget" title="23 de julio de 2010 — Formación oficial">
+        <span class="mono-label">HORA CERO</span>
+        <strong id="easter-clock">20:22 · 23/07/10</strong>
+      </div>
+
+      <div class="lives-widget" aria-label="Vidas restantes">
+        <span class="mono-label">CUCHARAS</span>
+        <div id="lives-display" class="spoons-row"></div>
+      </div>
+
+      <button id="btn-open-album" class="btn-scrapbook" type="button">
+        Álbum Polaroid <span id="album-count" class="badge">0/3</span>
+      </button>
+
+      <button id="btn-reset" class="btn-icon" type="button" title="Reiniciar progreso">
+        ↺
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <nav id="era-nav" class="era-nav" aria-label="Selector de Eras"></nav>
+
+    <section class="board">
+      <div class="board-header">
+        <div>
+          <span id="era-years" class="mono-tag"></span>
+          <h2 id="era-title"></h2>
+        </div>
+        <div id="level-tabs" class="level-tabs" role="tablist"></div>
+      </div>
+
+      <div id="game-stage" class="game-stage"></div>
+    </section>
+  </main>
+
+  <div id="quote-toast" class="quote-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modal del Álbum de Polaroids -->
+  <div id="album-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="album-heading">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="mono-tag">COLECCIÓN DE RECUERDOS</span>
+          <h2 id="album-heading">Álbum de Polaroids</h2>
+          <p class="modal-sub">Hacé clic en una foto desbloqueada para darla vuelta y ver su ficha real.</p>
+        </div>
+        <button id="btn-close-album" class="btn-close" type="button" aria-label="Cerrar álbum">✕</button>
+      </div>
+      <div id="album-grid" class="album-grid"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
